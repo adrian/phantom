@@ -1,22 +1,22 @@
 
 What is Phantom
 ===============
-Phantom is a tool that allows you to monitor the amount of time you spend connected to the internet. It's been designed for use with flat rate products that give you a fixed number of hours each month for a fixed price. This application keeps track of the time you spend online and when you near your time limit will give you a warning.
+Phantom allows you to monitor the amount of time you spend connected to the internet. It's been designed for use with flat rate products that give you a fixed number of hours each month for a fixed price.
+This release has only been tested Windows XP. There shouldn't be any reason it couldn't work on other versions of Windows though. If you do encounter problems of if you've coded a feature/fix then you can contact me at adrian.smith@online.ie
 
-Other features includes...
+Features includes...
  . Current session duration
  . An historic session log so that you can analyze your internet usage from month to month
- . Compact display that gives you the name of the active connection, the total free time remaining on that connection and the current session duration
+ . Compact display that gives you the name of the active connection, the time allocation remaining on that connection and the current session duration
  . Startup when windows starts
  . Start minimized
  . Alert when nearing time limit
 
 
 
-
 Configuration
 =============
-All configuration is done on a single window which is called up by clicking on the elipse button in the main window. In the configuration Window there are three sections.
+All configuration is done on a single window which is called up by clicking on the button with three dots (...) in the main window. In the configuration Window there are three sections.
 
 
 General
