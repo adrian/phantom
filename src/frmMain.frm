@@ -317,6 +317,9 @@ Private Sub Form_Load()
         Minimize
     End If
     
+    'Reset the Display
+    ResetDisplay
+    
     'Enable the Heartbeat
     HeartBeat.Enabled = True
 
@@ -384,7 +387,7 @@ Public Sub Form_Resize()
     'If the window has been minimised then show the system tray
     'icon and hide the form
     If frmMain.WindowState = 1 Then
-        Call Shell_NotifyIcon(NIM_ADD, IconData)
+        Shell_NotifyIcon NIM_ADD, IconData
         Me.Hide
     End If
 End Sub
@@ -409,6 +412,7 @@ Private Sub HeartBeat_Timer()
         ConnectionOnDisplay.DoCleanupTasks
         Set ConnectionOnDisplay = Nothing
         UpdateToolTrayIcon
+        ResetDisplay
     End If
     
     If Not ConnectionOnDisplay Is Nothing Then
@@ -437,30 +441,30 @@ Private Sub HeartBeat_Timer()
 End Sub
 
 
+Private Sub ResetDisplay()
+    lblConnection.Caption = "Idle"
+    txtSessionDuration.Caption = "--:--:--"
+    txtTimeRemaining.Caption = "--:--:--"
+    txtTimeRemaining.ForeColor = &H0&
+    Caption = App.Title + " - Idle"
+End Sub
+
+
 Private Sub UpdateDisplay()
     
     'If the window is in view then update the display with the new times
-    If ConnectionOnDisplay Is Nothing Then
-        lblConnection.Caption = "Idle"
-        txtSessionDuration.Caption = "--:--:--"
-        txtTimeRemaining.Caption = "--:--:--"
-        Caption = App.Title + " - Idle"
-    Else
+    If Not ConnectionOnDisplay Is Nothing Then
         lblConnection.Caption = ConnectionOnDisplay.MetaData.Name
         txtTimeRemaining.Caption = ConnectionOnDisplay.TimeRemaining(Now)
         txtSessionDuration.Caption = ConnectionOnDisplay.TimeElapsed(Now)
         Caption = txtTimeRemaining + " - " + lblConnection.Caption
-    End If
     
-    'Manage the TimeRemaining color
-    If Not ConnectionOnDisplay Is Nothing Then
+        'Manage the TimeRemaining color
         If ConnectionOnDisplay.LatestSecondsRemaining < 0 Then
             txtTimeRemaining.ForeColor = &HFF&
         Else
             txtTimeRemaining.ForeColor = &H0&
         End If
-    Else
-        txtTimeRemaining.ForeColor = &H0&
     End If
 
 End Sub
@@ -519,18 +523,9 @@ Private Sub UpdateToolTrayIcon()
         Icon = picConnected.Picture
     End If
     
-    'Update the tray icon
-    With IconData
-        .cbSize = Len(IconData) ' The length of the NOTIFYICONDATA type
-        .hIcon = Me.Icon ' A reference to the form's icon
-        .hwnd = Me.hwnd ' hWnd of the form
-        .szTip = "My Tooltip" & Chr(0) ' Tooltip string delimited with a null character
-        .uCallbackMessage = WM_MOUSEMOVE ' The icon we're placing will send messages to the MouseMove event
-        .uFlags = NIF_ICON Or NIF_TIP Or NIF_MESSAGE ' It will have message handling and a tooltip
-        .uID = vbNull ' uID is not used by VB, so it's set to a Null value
-    End With
-    
-    Refresh
+    'Update the icon in the tray
+    IconData.hIcon = Icon
+    Shell_NotifyIcon NIM_MODIFY, IconData
     
 End Sub
 
