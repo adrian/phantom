@@ -43,5 +43,4 @@ Minutes remaining before alert is activated - When Phantom sees the free time on
 
 Release History
 ===============
-
-
+24-October-2003 Release 1.0
