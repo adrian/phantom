@@ -224,7 +224,7 @@ Private Sub LoadListview()
         YearStr = Year(Session.ConnectionTime)
         MonthStr = Format(Session.ConnectionTime, "mmmm")
         Dim aListItem As ListItem
-        If YearStr = cmbYear.Text And MonthStr = cmbMonth.Text Then
+        If YearStr = cmbYear.text And MonthStr = cmbMonth.text Then
             Set aListItem = lvSessions.ListItems.Add(, , Trim(Session.ConnectionName))
             aListItem.ListSubItems.Add , , Session.ConnectionTime
             aListItem.ListSubItems.Add , , Session.DisconnectionTime
@@ -238,7 +238,7 @@ Private Sub LoadListview()
     Next Session
     
     'Update the total text box
-    Me.txtTotal.Text = SecondsAsHoursMinutesSeconds(TotalSeconds)
+    Me.txtTotal.text = SecondsAsHoursMinutesSeconds(TotalSeconds)
     
 End Sub
 

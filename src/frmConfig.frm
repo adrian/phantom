@@ -95,9 +95,7 @@ Begin VB.Form frmConfig
       Width           =   3495
       Begin VB.ComboBox cmbConnections 
          Height          =   315
-         ItemData        =   "frmConfig.frx":08CA
          Left            =   240
-         List            =   "frmConfig.frx":08CC
          Style           =   2  'Dropdown List
          TabIndex        =   3
          Top             =   360
@@ -283,7 +281,7 @@ Private Sub cmbConnections_Click()
     
     'Get the MetaData for the selected connection
     Dim ConnectionInfo As ConnectionMetaData
-    Set ConnectionInfo = ConnectionsMetaData.Item(cmbConnections.Text)
+    Set ConnectionInfo = ConnectionsMetaData.Item(cmbConnections.text)
 
     'If the selected connection is connected
     If Not ConnectionOnDisplay Is Nothing Then
@@ -297,8 +295,8 @@ Private Sub cmbConnections_Click()
     End If
     
     'Populate the connection information fields
-    txtTimeRemaining.Text = SecondsAsHoursMinutesSeconds(ConnectionInfo.SecondsRemaining)
-    txtFreeEachMonth.Text = SecondsAsHoursMinutesSeconds(ConnectionInfo.FreeSecondsEachMonth)
+    txtTimeRemaining.text = SecondsAsHoursMinutesSeconds(ConnectionInfo.SecondsRemaining)
+    txtFreeEachMonth.text = SecondsAsHoursMinutesSeconds(ConnectionInfo.FreeSecondsEachMonth)
     
     NewConnectionSelected = False
     
@@ -359,7 +357,7 @@ Private Sub SaveConfig()
     'Update this flag on the Main form where it's used becuase it's only read in at startup there
     frmMain.AlertsEnabled = chkEnableAlert.Value
     If AlertMinutesIsValid Then
-        SaveSetting App.Title, GENERAL_SECTION, ALERT_MINUTES, txtAlertMinutes.Text
+        SaveSetting App.Title, GENERAL_SECTION, ALERT_MINUTES, txtAlertMinutes.text
     End If
     
     cmdApply.Enabled = False
@@ -399,7 +397,7 @@ Private Sub Form_Load()
     
     'Read in the value of the alert fields
     chkEnableAlert.Value = Val(GetSetting(App.Title, GENERAL_SECTION, ENABLE_ALERT, "0"))
-    txtAlertMinutes.Text = GetSetting(App.Title, GENERAL_SECTION, ALERT_MINUTES, "0")
+    txtAlertMinutes.text = GetSetting(App.Title, GENERAL_SECTION, ALERT_MINUTES, "0")
     SetStatusOfAlertControls
         
     'Disable the apply button
@@ -426,7 +424,7 @@ Private Function AlertMinutesIsValid() As Boolean
     AlertMinutesIsValid = True
     
     'Check that the AlertMinutes is numeric
-    If Not IsNumeric(txtAlertMinutes.Text) Then
+    If Not IsNumeric(txtAlertMinutes.text) Then
         AlertMinutesIsValid = False
     End If
 
@@ -480,8 +478,8 @@ End Sub
 
 Private Sub txtFreeEachMonth_LostFocus()
     Dim ConnectionInfo As ConnectionMetaData
-    Set ConnectionInfo = ConnectionsMetaData.Item(cmbConnections.Text)
-    ConnectionInfo.FreeSecondsEachMonth = HoursMinutesSecondsAsSeconds(txtFreeEachMonth.Text)
+    Set ConnectionInfo = ConnectionsMetaData.Item(cmbConnections.text)
+    ConnectionInfo.FreeSecondsEachMonth = HoursMinutesSecondsAsSeconds(txtFreeEachMonth.text)
 End Sub
 
 
@@ -504,11 +502,11 @@ Private Function FormatAndValidateTimeRemaining(TimeRemaining As TextBox) As Boo
 
     'Check the hour part first
     Dim HourSeperatorPos As Integer
-    HourSeperatorPos = InStr(1, TimeRemaining.Text, ":", vbTextCompare)
+    HourSeperatorPos = InStr(1, TimeRemaining.text, ":", vbTextCompare)
     If HourSeperatorPos = 0 Then
         FormatAndValidateTimeRemaining = False
     Else
-        HourPart = Mid(TimeRemaining.Text, 1, HourSeperatorPos - 1)
+        HourPart = Mid(TimeRemaining.text, 1, HourSeperatorPos - 1)
         If Not IsNumeric(HourPart) Then
             FormatAndValidateTimeRemaining = False
         Else
@@ -526,11 +524,11 @@ Private Function FormatAndValidateTimeRemaining(TimeRemaining As TextBox) As Boo
     
         'Check the minute part
         Dim MinuteSeperatorPos As Integer
-        MinuteSeperatorPos = InStr(HourSeperatorPos + 1, TimeRemaining.Text, ":", vbTextCompare)
+        MinuteSeperatorPos = InStr(HourSeperatorPos + 1, TimeRemaining.text, ":", vbTextCompare)
         If MinuteSeperatorPos = 0 Then
             FormatAndValidateTimeRemaining = False
         Else
-            Minutes = Mid(TimeRemaining.Text, HourSeperatorPos + 1, MinuteSeperatorPos - HourSeperatorPos - 1)
+            Minutes = Mid(TimeRemaining.text, HourSeperatorPos + 1, MinuteSeperatorPos - HourSeperatorPos - 1)
             If Not IsNumeric(Minutes) Then
                 FormatAndValidateTimeRemaining = False
             Else
@@ -546,7 +544,7 @@ Private Function FormatAndValidateTimeRemaining(TimeRemaining As TextBox) As Boo
         If FormatAndValidateTimeRemaining Then
         
             'Check the second part
-            Seconds = Right(TimeRemaining.Text, Len(TimeRemaining.Text) - MinuteSeperatorPos)
+            Seconds = Right(TimeRemaining.text, Len(TimeRemaining.text) - MinuteSeperatorPos)
             If Not IsNumeric(Seconds) Then
                 FormatAndValidateTimeRemaining = False
             Else
@@ -562,7 +560,7 @@ Private Function FormatAndValidateTimeRemaining(TimeRemaining As TextBox) As Boo
     End If
     
     If FormatAndValidateTimeRemaining Then
-        TimeRemaining.Text = HourPart + ":" + Minutes + ":" + Seconds
+        TimeRemaining.text = HourPart + ":" + Minutes + ":" + Seconds
     End If
     
 End Function
@@ -578,8 +576,8 @@ End Sub
 
 Private Sub txtTimeRemaining_LostFocus()
     Dim ConnectionInfo As ConnectionMetaData
-    Set ConnectionInfo = ConnectionsMetaData.Item(cmbConnections.Text)
-    ConnectionInfo.SecondsRemaining = HoursMinutesSecondsAsSeconds(txtTimeRemaining.Text)
+    Set ConnectionInfo = ConnectionsMetaData.Item(cmbConnections.text)
+    ConnectionInfo.SecondsRemaining = HoursMinutesSecondsAsSeconds(txtTimeRemaining.text)
 End Sub
 
 
